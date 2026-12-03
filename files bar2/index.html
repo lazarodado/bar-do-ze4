@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[NOME DO NEGOCIO] | Cerveja gelada, destilado e gelo em [CIDADE E BAIRRO]</title>
+<meta name="description" content="Distribuidora de bebidas em [CIDADE E BAIRRO]. Cerveja gelada, destilados e gelo no balcão e no delivery. Monte o pedido e envie no WhatsApp.">
+<meta name="theme-color" content="#12303d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.0"></script>
+<style type="text/tailwindcss">
+@theme {
+  --color-gelo: #eaf3f6;
+  --color-aco: #12303d;
+  --color-aco-2: #1d4556;
+  --color-ambar: #f2a11b;
+  --color-caixa: #c8372d;
+  --font-sinal: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --font-corpo: "Barlow", system-ui, sans-serif;
+}
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+  body { font-family: var(--font-corpo); background: var(--color-gelo); color: var(--color-aco); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+  :focus-visible { outline: 3px solid var(--color-ambar); outline-offset: 2px; }
+}
+@layer components {
+  .sinal { font-family: var(--font-sinal); font-weight: 800; line-height: .95; letter-spacing: -.01em; }
+  .btn-zap { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; background: var(--color-ambar); color: var(--color-aco); font-weight: 600; padding: .95rem 1.4rem; border-radius: .4rem; font-size: 1.05rem; min-height: 3.25rem; box-shadow: 0 4px 0 #b47208; transition: transform .1s, box-shadow .1s; }
+  .btn-zap:active { transform: translateY(3px); box-shadow: 0 1px 0 #b47208; }
+  .aj { background: #fff3c4; color: #6b4a00; border: 1px dashed #b47208; padding: 0 .3em; border-radius: .2rem; font-size: .92em; }
+  .linha { display: grid; grid-template-columns: 1fr auto; gap: .25rem .75rem; align-items: center; padding: .85rem 0; border-bottom: 1px dotted #5f8798; }
+  .step { width: 2.75rem; height: 2.75rem; border-radius: .4rem; background: var(--color-aco-2); color: #fff; font-size: 1.5rem; font-weight: 600; line-height: 1; }
+  .step:active { background: var(--color-ambar); color: var(--color-aco); }
+  .foto { display: grid; place-items: center; text-align: center; min-height: 11rem; border: 2px dashed #7aa0b0; border-radius: .5rem; background: #dbe9ee; padding: 1rem; }
+}
+</style>
+</head>
+<body class="pb-24 md:pb-0">
+
+<!-- TOPO -->
+<header class="bg-aco text-gelo">
+  <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+    <a href="#topo" class="sinal text-2xl">[NOME DO NEGOCIO]</a>
+    <a href="#pedido" data-wa="oi" class="hidden text-sm font-semibold underline underline-offset-4 md:block">Chamar no WhatsApp</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="topo" class="bg-aco text-gelo">
+  <div class="mx-auto grid max-w-5xl gap-8 px-4 pb-12 pt-6 md:grid-cols-2 md:items-center md:pb-16 md:pt-10">
+    <div>
+      <p class="mb-3 text-base text-gelo/80">Distribuidora em [CIDADE E BAIRRO]. Balcão e delivery.</p>
+      <h1 class="sinal text-[3.4rem] sm:text-7xl">Cerveja gelada, destilado e gelo.</h1>
+      <p class="mt-5 max-w-md text-lg leading-snug text-gelo/90">Veja os preços aqui, monte o pedido e mande no WhatsApp. Não achou o que quer? Pergunta no zap se tem gelado agora.</p>
+      <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+        <a href="#" data-wa="oi" class="btn-zap">Pedir no WhatsApp</a>
+        <a href="#precos" class="inline-flex min-h-13 items-center justify-center rounded border border-gelo/40 px-5 font-semibold">Ver preços</a>
+      </div>
+    </div>
+    <!-- etiqueta de preço da câmara fria -->
+    <div class="rotate-1 rounded-md bg-gelo p-5 text-aco shadow-[6px_6px_0_var(--color-ambar)]">
+      <p class="sinal text-3xl">O que separa a gente dos vizinhos</p>
+      <p class="mt-3 text-lg leading-snug"><span class="aj">AJUSTAR: o diferencial real do dono, em uma frase. Ex.: tempo de entrega, câmara fria, preço de caixa</span></p>
+      <p class="mt-4 border-t border-aco/20 pt-3 text-sm">Temperatura da câmara fria: <span class="aj">AJUSTAR °C</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUTOS E PREÇOS -->
+<section id="precos" class="mx-auto max-w-5xl px-4 py-12">
+  <h2 class="sinal text-5xl">Preços e pedido</h2>
+  <p class="mt-3 max-w-xl text-lg leading-snug">Toque no + para montar o pedido. Os preços abaixo são os de balcão. <span class="aj">AJUSTAR: avisar se o delivery tem o mesmo preço</span></p>
+
+  <div class="mt-6 rounded-md bg-aco p-4 text-gelo sm:p-6">
+    <h3 class="sinal text-3xl text-ambar">Cerveja gelada</h3>
+    <div class="linha" data-item="Cerveja lata 350ml (caixa)"><div><p class="font-semibold">Lata 350ml, caixa</p><p class="text-sm text-gelo/70">Marcas: <span class="aj">AJUSTAR</span></p></div><p class="text-right font-semibold">R$ <span class="aj">AJUSTAR</span></p><div class="col-span-2 flex items-center justify-end gap-3"></div></div>
+    <div class="linha" data-item="Cerveja lata 350ml (unidade)"><div><p class="font-semibold">Lata 350ml, unidade</p><p class="text-sm text-gelo/70">Marcas: <span class="aj">AJUSTAR</span></p></div><p class="text-right font-semibold">R$ <span class="aj">AJUSTAR</span></p><div class="col-span-2 flex items-center justify-end gap-3"></div></div>
+    <div class="linha" data-item="Long neck 355ml (caixa)"><div><p class="font-semibold">Long neck, caixa</p><p class="text-sm text-gelo/70">Marcas: <span class="aj">AJUSTAR</span></p></div><p class="text-right font-semibold">R$ <span class="aj">AJUSTAR</span></p><div class="col-span-2 flex items-center justify-end gap-3"></div></div>
+    <div class="linha" data-item="Garrafa 600ml (caixa)"><div><p class="font-semibold">Garrafa 600ml, caixa</p><p class="text-sm text-gelo/70">Marcas: <span class="aj">AJUSTAR</span></p></div><p class="text-right font-semibold">R$ <span class="aj">AJUSTAR</span></p><div class="col-span-2 flex items-center justify-end gap-3"></div></div>
+
+    <h3 class="sinal mt-8 text-3xl text-ambar">Destilados</h3>
+    <div class="linha" data-item="Vodka"><div><p class="font-semibold">Vodka</p><p class="text-sm text-gelo/70">Marcas e volumes: <span class="aj">AJUSTAR</span></p></div><p class="text-right font-semibold">R$ <span class="aj">AJUSTAR</span></p><div class="col-span-2 flex items-center justify-end gap-3"></div></div>
+    <div class="linha" data-item="Whisky"><div><p class="font-semibold">Whisky</p><p class="text-sm text-gelo/70">Marcas e volumes: <span class="aj">AJUSTAR</span></p></div><p class="text-right font-semibold">R$ <span class="aj">AJUSTAR</span></p><div class="col-span-2 flex items-center justify-end gap-3"></div></div>
+    <div class="linha" data-item="Gin"><div><p class="font-semibold">Gin</p><p class="text-sm text-gelo/70">Marcas e volumes: <span class="aj">AJUSTAR</span></p></div><p class="text-right font-semibold">R$ <span class="aj">AJUSTAR</span></p><div class="col-span-2 flex items-center justify-end gap-3"></div></div>
+    <div class="linha" data-item="Cachaça"><div><p class="font-semibold">Cachaça</p><p class="text-sm text-gelo/70">Marcas e volumes: <span class="aj">AJUSTAR</span></p></div><p class="text-right font-semibold">R$ <span class="aj">AJUSTAR</span></p><div class="col-span-2 flex items-center justify-end gap-3"></div></div>
+
+    <h3 class="sinal mt-8 text-3xl text-ambar">Gelo</h3>
+    <div class="linha" data-item="Gelo em cubo (saco)"><div><p class="font-semibold">Gelo em cubo, saco</p><p class="text-sm text-gelo/70">Peso do saco: <span class="aj">AJUSTAR</span></p></div><p class="text-right font-semibold">R$ <span class="aj">AJUSTAR</span></p><div class="col-span-2 flex items-center justify-end gap-3"></div></div>
+    <div class="linha" data-item="Gelo em barra"><div><p class="font-semibold">Gelo em barra</p><p class="text-sm text-gelo/70">Se tiver: <span class="aj">AJUSTAR</span></p></div><p class="text-right font-semibold">R$ <span class="aj">AJUSTAR</span></p><div class="col-span-2 flex items-center justify-end gap-3"></div></div>
+  </div>
+  <p class="mt-4 text-base">Vai de festa? Pede por caixa e fala o número de pessoas no zap que a gente ajuda a fechar a conta. <span class="aj">AJUSTAR: desconto por quantidade, se existir</span></p>
+</section>
+
+<!-- PROVA -->
+<section class="bg-gelo">
+  <div class="mx-auto max-w-5xl px-4 pb-12">
+    <h2 class="sinal text-5xl">A câmara fria e o estoque</h2>
+    <p class="mt-3 max-w-xl text-lg leading-snug">Aqui você vê o que tem em estoque e como a cerveja fica guardada.</p>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      <div class="foto"><p><span class="aj">AJUSTAR: foto da câmara fria cheia</span></p></div>
+      <div class="foto"><p><span class="aj">AJUSTAR: foto do estoque / prateleira de destilados</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ENTREGA E HORÁRIO -->
+<section id="entrega" class="mx-auto grid max-w-5xl gap-6 px-4 py-12 md:grid-cols-2">
+  <div class="rounded-md bg-white p-5">
+    <h2 class="sinal text-4xl">Área de entrega</h2>
+    <p class="mt-3 leading-snug">Entregamos em [CIDADE E BAIRRO] e nos bairros ao redor:</p>
+    <ul class="mt-3 space-y-1.5">
+      <li>Bairros atendidos: <span class="aj">AJUSTAR lista de bairros</span></li>
+      <li>Taxa de entrega: <span class="aj">AJUSTAR (por bairro ou fixa; grátis acima de R$ AJUSTAR?)</span></li>
+      <li>Tempo médio: <span class="aj">AJUSTAR minutos</span></li>
+      <li>Pedido mínimo: <span class="aj">AJUSTAR ou remover</span></li>
+    </ul>
+    <p class="mt-3 text-sm text-aco/80">Seu bairro não está na lista? Chama no zap, às vezes dá pra ir.</p>
+  </div>
+  <div class="rounded-md bg-white p-5" id="horario">
+    <h2 class="sinal text-4xl">Horário</h2>
+    <dl class="mt-3 space-y-1.5">
+      <div class="flex justify-between gap-3 border-b border-dotted border-aco/30 pb-1.5"><dt>Segunda a quinta</dt><dd><span class="aj">AJUSTAR</span></dd></div>
+      <div class="flex justify-between gap-3 border-b border-dotted border-aco/30 pb-1.5"><dt>Sexta e sábado</dt><dd><span class="aj">AJUSTAR</span></dd></div>
+      <div class="flex justify-between gap-3 border-b border-dotted border-aco/30 pb-1.5"><dt>Domingo</dt><dd><span class="aj">AJUSTAR</span></dd></div>
+      <div class="flex justify-between gap-3"><dt>Feriados</dt><dd><span class="aj">AJUSTAR</span></dd></div>
+    </dl>
+    <p class="mt-3 text-sm text-aco/80">Endereço do balcão: <span class="aj">AJUSTAR rua, número</span> em [CIDADE E BAIRRO].</p>
+  </div>
+</section>
+
+<!-- PEDIDO -->
+<section id="pedido" class="bg-aco text-gelo">
+  <div class="mx-auto max-w-5xl px-4 py-12">
+    <h2 class="sinal text-5xl">Fechar o pedido</h2>
+    <p class="mt-3 max-w-xl text-lg leading-snug">É assim: você monta, manda no WhatsApp e a gente confirma o que tem gelado, o valor e o tempo de entrega.</p>
+    <ol class="mt-5 grid gap-3 sm:grid-cols-3">
+      <li class="rounded bg-aco-2 p-4"><span class="sinal text-3xl text-ambar">1</span><p class="mt-1">Escolha os itens lá em cima.</p></li>
+      <li class="rounded bg-aco-2 p-4"><span class="sinal text-3xl text-ambar">2</span><p class="mt-1">Diga o bairro e como vai pagar.</p></li>
+      <li class="rounded bg-aco-2 p-4"><span class="sinal text-3xl text-ambar">3</span><p class="mt-1">Toque no botão. A mensagem já vai pronta.</p></li>
+    </ol>
+
+    <div class="mt-6 rounded-md bg-gelo p-4 text-aco sm:p-6">
+      <p class="font-semibold">Seu pedido</p>
+      <p id="resumo" class="mt-1 min-h-6 whitespace-pre-line text-aco/80">Nada escolhido ainda.</p>
+      <label class="mt-4 block text-sm font-semibold" for="bairro">Bairro e endereço</label>
+      <input id="bairro" class="mt-1 w-full rounded border border-aco/30 bg-white px-3 py-3 text-base" placeholder="Rua, número, bairro" autocomplete="street-address">
+      <label class="mt-3 block text-sm font-semibold" for="pgto">Pagamento</label>
+      <select id="pgto" class="mt-1 w-full rounded border border-aco/30 bg-white px-3 py-3 text-base">
+        <option>Pix</option><option>Cartão na entrega</option><option>Dinheiro</option>
+      </select>
+      <a href="#" data-wa="pedido" class="btn-zap mt-5 w-full sm:w-auto">Enviar pedido no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-aco-2 px-4 py-8 pb-28 text-sm text-gelo/80 md:pb-8">
+  <div class="mx-auto max-w-5xl">
+    <p class="sinal text-2xl text-gelo">[NOME DO NEGOCIO]</p>
+    <p class="mt-1">[CIDADE E BAIRRO]. WhatsApp: [WHATSAPP]</p>
+    <p class="mt-3 text-xs">Venda de bebida alcoólica proibida para menores de 18 anos. Beba com moderação.</p>
+  </div>
+</footer>
+
+<!-- BARRA FIXA NO CELULAR -->
+<div class="fixed inset-x-0 bottom-0 z-20 border-t border-aco/20 bg-gelo/95 p-3 backdrop-blur md:hidden" style="padding-bottom:max(.75rem,env(safe-area-inset-bottom))">
+  <a href="#" data-wa="pedido" class="btn-zap w-full">Pedir no WhatsApp <span id="contador" class="ml-1 rounded bg-aco px-2 text-sm text-gelo hidden"></span></a>
+</div>
+
+<script>
+/* ===== AJUSTAR: dados do cliente ===== */
+const CFG = { nome: "[NOME DO NEGOCIO]", whatsapp: "[WHATSAPP]" }; // whatsapp: só números com DDD, ex.: 11999998888
+/* ===================================== */
+
+const qtd = {};
+const $ = (s, r = document) => r.querySelector(s);
+
+document.querySelectorAll("[data-item]").forEach(linha => {
+  const nome = linha.dataset.item;
+  qtd[nome] = 0;
+  const box = linha.querySelector(".col-span-2");
+  box.innerHTML = '<button type="button" class="step" aria-label="Tirar um">−</button><output class="w-8 text-center text-xl font-semibold" aria-live="polite">0</output><button type="button" class="step" aria-label="Adicionar um">+</button>';
+  const [menos, out, mais] = [box.children[0], box.children[1], box.children[2]];
+  const mudar = d => { qtd[nome] = Math.max(0, qtd[nome] + d); out.textContent = qtd[nome]; atualizar(); };
+  menos.onclick = () => mudar(-1);
+  mais.onclick = () => mudar(1);
+});
+
+function itens() { return Object.entries(qtd).filter(([, n]) => n > 0); }
+
+function atualizar() {
+  const lista = itens();
+  $("#resumo").textContent = lista.length ? lista.map(([n, q]) => q + "x " + n).join("\n") : "Nada escolhido ainda.";
+  const total = lista.reduce((s, [, q]) => s + q, 0);
+  const c = $("#contador");
+  c.textContent = total; c.classList.toggle("hidden", !total);
+}
+
+function mensagem(tipo) {
+  const lista = itens();
+  if (tipo === "oi" || !lista.length) {
+    return "Oi, " + CFG.nome + "! Vim pelo site. O que vocês têm gelado agora?";
+  }
+  const bairro = $("#bairro").value.trim() || "(vou informar)";
+  return "Oi, " + CFG.nome + "! Quero pedir:\n" + lista.map(([n, q]) => "- " + q + "x " + n).join("\n") +
+    "\n\nEndereço: " + bairro + "\nPagamento: " + $("#pgto").value + "\nTem gelado? Qual o valor total com a entrega?";
+}
+
+document.querySelectorAll("[data-wa]").forEach(a => {
+  a.addEventListener("click", e => {
+    e.preventDefault();
+    let num = CFG.whatsapp.replace(/\D/g, "");
+    if (!num) { alert("AJUSTAR: coloque o WhatsApp do negócio no começo do script do index.html."); return; }
+    if (!num.startsWith("55")) num = "55" + num;
+    window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(mensagem(a.dataset.wa)), "_blank", "noopener");
+  });
+});
+</script>
+</body>
+</html>
